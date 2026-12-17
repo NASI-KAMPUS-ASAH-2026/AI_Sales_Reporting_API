@@ -21,7 +21,7 @@ Sistem menerima data penjualan dari backend utama, kemudian memproses data terse
 - Menghitung total pendapatan.
 - Mengidentifikasi jumlah pesanan yang dibatalkan.
 - Membandingkan performa penjualan antarperiode.
-- Mendukung analisis berdasarkan periode harian, bulanan, dan tahunan.
+- Mendukung analisis berdasarkan periode bulanan dan tahunan.
 
 ### Target Pengguna
 
