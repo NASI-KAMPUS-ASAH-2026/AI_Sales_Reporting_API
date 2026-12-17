@@ -358,7 +358,7 @@ http://127.0.0.1:8000/docs
 | Period Comparison | Tested |
 | Backend Integration | Developed |
 | Frontend Integration | Developed |
-| End-to-End Testing | Developed |
+| End-to-End Testing | Tested |
 
 Status di atas merupakan catatan berdasarkan tahapan pengerjaan yang telah dibahas, bukan hasil pemeriksaan ulang repository saat ini.
 
