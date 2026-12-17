@@ -314,7 +314,6 @@ Pengujian dilakukan untuk memastikan layanan dapat memproses data laporan dengan
 
 Aspek pengujian yang perlu diperhatikan:
 
-- Pemrosesan laporan harian.
 - Pemrosesan laporan bulanan.
 - Pemrosesan laporan tahunan.
 - Perhitungan total pesanan.
@@ -351,7 +350,6 @@ http://127.0.0.1:8000/docs
 | FastAPI Service | Developed |
 | Sales Reporting Module | Developed |
 | Reporting Processing | Tested |
-| Daily Reporting | Perlu verifikasi hasil pengujian |
 | Monthly Reporting | Tested |
 | Yearly Reporting | Tested |
 | Period Comparison | Tested |
