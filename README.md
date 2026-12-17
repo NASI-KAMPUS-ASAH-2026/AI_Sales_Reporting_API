@@ -251,7 +251,6 @@ AI Sales Reporting mendukung beberapa jenis periode laporan.
 
 | Period Type | Deskripsi |
 |---|---|
-| Daily | Laporan berdasarkan tanggal tertentu. |
 | Monthly | Laporan berdasarkan bulan dan tahun. |
 | Yearly | Laporan berdasarkan tahun tertentu. |
 
