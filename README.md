@@ -1,133 +1,379 @@
-# Nasi Kampus - AI Sales Reporting API
+ 
+# AI Sales Reporting
 
-Service Python untuk membuat laporan penjualan bulanan/tahunan. Backend Node.js tetap menjadi pihak yang mengakses MySQL melalui Prisma. FastAPI menerima data transaksi yang sudah disiapkan Node.js, lalu mengembalikan hasil laporan dalam JSON.
+AI Sales Reporting merupakan layanan analisis laporan penjualan berbasis Artificial Intelligence yang dikembangkan untuk proyek **Nasi Kampus Samarinda**.
 
-## 1. Persyaratan
+Layanan ini bertujuan membantu Admin memahami performa penjualan berdasarkan data transaksi, melalui ringkasan statistik dan perbandingan performa antarperiode.
 
-- Python 3.10 atau lebih baru
-- pip
+---
 
-## 2. Instalasi dan menjalankan
+## 1. Project Overview
+
+AI Sales Reporting berjalan sebagai layanan terpisah menggunakan Python dan FastAPI.
+
+Sistem menerima data penjualan dari backend utama, kemudian memproses data tersebut untuk menghasilkan informasi laporan yang lebih mudah dipahami.
+
+### Tujuan Sistem
+
+- Menghasilkan ringkasan laporan penjualan.
+- Menghitung total pesanan.
+- Menghitung total produk terjual.
+- Menghitung total pendapatan.
+- Mengidentifikasi jumlah pesanan yang dibatalkan.
+- Membandingkan performa penjualan antarperiode.
+- Mendukung analisis berdasarkan periode harian, bulanan, dan tahunan.
+
+### Target Pengguna
+
+Admin Nasi Kampus Samarinda.
+
+---
+
+## 2. Technology Stack
+
+| Teknologi | Fungsi |
+|---|---|
+| Python | Bahasa pemrograman |
+| FastAPI | Framework REST API |
+| Uvicorn | ASGI server |
+| Node.js / Express | Backend utama |
+| Prisma ORM | Akses database backend |
+| MySQL | Database utama |
+
+---
+
+## 3. System Architecture
+
+AI Sales Reporting menggunakan arsitektur layanan terpisah (separate service).
+
+Alur komunikasi sistem:
+
+1. Admin meminta laporan penjualan melalui website.
+2. Frontend mengirim permintaan ke backend utama.
+3. Backend utama mengambil data transaksi dari database MySQL.
+4. Backend mengirim data penjualan ke layanan AI Sales Reporting.
+5. FastAPI memproses data dan menghasilkan hasil analisis.
+6. Hasil analisis dikirim kembali ke backend utama.
+7. Backend meneruskan hasil kepada frontend untuk ditampilkan kepada Admin.
+
+### Architecture Flow
+
+```text
+ADMIN
+  |
+  v
+FRONTEND WEBSITE
+  |
+  v
+BACKEND NODE.JS / EXPRESS
+  |
+  v
+DATABASE MYSQL
+  |
+  v
+BACKEND NODE.JS / EXPRESS
+  |
+  | HTTP Request
+  v
+AI SALES REPORTING
+(Python FastAPI)
+  |
+  v
+DATA PROCESSING
+  |
+  v
+ANALYSIS RESULT
+  |
+  v
+BACKEND NODE.JS / EXPRESS
+  |
+  v
+FRONTEND WEBSITE
+  |
+  v
+ADMIN
+```
+
+**Catatan:** AI Sales Reporting tidak mengakses database utama secara langsung. Backend utama bertanggung jawab mengambil dan mengirimkan data transaksi.
+
+---
+
+## 4. Project Structure
+
+```text
+ai-sales-reporting/
+│
+├── main.py
+├── sales_reporting.py
+├── requirements.txt
+├── .env
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+Keterangan:
+
+| File | Deskripsi |
+|---|---|
+| `main.py` | Entry point aplikasi FastAPI dan pengaturan endpoint API. |
+| `sales_reporting.py` | Modul pemrosesan dan analisis data penjualan. |
+| `requirements.txt` | Daftar dependency Python yang diperlukan. |
+| `.env` | Konfigurasi environment lokal. |
+| `.env.example` | Template konfigurasi environment. |
+| `.gitignore` | Daftar file yang tidak disertakan ke Git. |
+| `README.md` | Dokumentasi project. |
+
+---
+
+## 5. Installation & Setup
+
+### Prerequisites
+
+Pastikan perangkat sudah memiliki:
+
+- Python dengan versi yang kompatibel dengan dependency project.
+- pip.
+- Git.
+- Code editor seperti Visual Studio Code.
+
+### Step 1 — Clone Repository
 
 ```bash
-python -m venv .venv
+git clone <REPOSITORY_URL>
 ```
+
+Masuk ke folder project:
+
+```bash
+cd ai-sales-reporting
+```
+
+### Step 2 — Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Aktifkan virtual environment.
 
 Windows:
+
 ```bash
-.venv\Scripts\activate
+venv\Scripts\activate
 ```
 
-macOS/Linux:
+Linux / macOS:
+
 ```bash
-source .venv/bin/activate
+source venv/bin/activate
 ```
 
-Install dependensi:
+### Step 3 — Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-Jalankan API dari folder root proyek:
+Pastikan seluruh dependency berhasil diinstal.
+
+### Step 4 — Environment Configuration
+
+Buat file `.env` berdasarkan `.env.example` apabila aplikasi membutuhkan konfigurasi environment.
+
+Jangan mengunggah informasi rahasia ke repository publik.
+
+---
+
+## 6. Running Application
+
+Jalankan layanan FastAPI menggunakan Uvicorn:
+
 ```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Alamat lokal:
-- Health check: http://localhost:8000/health
-- Swagger UI: http://localhost:8000/docs
+Jika berhasil, layanan dapat diakses melalui:
 
-## 3. Endpoint
+```text
+http://127.0.0.1:8000
+```
 
-`POST /api/v1/reports`
+Dokumentasi interaktif FastAPI:
 
-Contoh request bulanan:
+```text
+http://127.0.0.1:8000/docs
+```
+
+Gunakan halaman `/docs` untuk melihat endpoint, metode HTTP, parameter, dan format request yang benar-benar terdaftar di aplikasi.
+
+---
+
+## 7. API Integration
+
+AI Sales Reporting berkomunikasi dengan backend utama melalui HTTP API.
+
+### Service URL
+
+Development:
+
+```text
+http://127.0.0.1:8000
+```
+
+Backend Fullstack dapat mengakses layanan melalui URL tersebut apabila berjalan pada mesin yang sama.
+
+Jika berjalan pada mesin atau container berbeda, gunakan alamat host atau konfigurasi jaringan yang dapat dijangkau oleh backend.
+
+### Integration Responsibilities
+
+**Tanggung jawab AI Engineer:**
+- Mengembangkan layanan AI Sales Reporting.
+- Mengolah data laporan penjualan.
+- Menghasilkan output analisis.
+- Menyediakan dokumentasi API.
+- Melakukan pengujian layanan AI.
+
+**Tanggung jawab Fullstack Developer:**
+- Mengambil data transaksi dari database.
+- Mengirimkan data ke AI Sales Reporting.
+- Menghubungkan endpoint AI dengan backend utama.
+- Mengirimkan hasil analisis ke frontend.
+- Menampilkan laporan pada dashboard Admin.
+
+**Penting:** Nama endpoint, metode HTTP, dan struktur request harus mengikuti implementasi aktual di `main.py`, bukan berdasarkan asumsi dokumentasi ini.
+
+---
+
+## 8. Reporting Capabilities
+
+AI Sales Reporting mendukung beberapa jenis periode laporan.
+
+| Period Type | Deskripsi |
+|---|---|
+| Daily | Laporan berdasarkan tanggal tertentu. |
+| Monthly | Laporan berdasarkan bulan dan tahun. |
+| Yearly | Laporan berdasarkan tahun tertentu. |
+
+### Report Summary
+
+Hasil pemrosesan laporan mencakup:
+
+| Field | Deskripsi |
+|---|---|
+| `total_orders` | Total pesanan. |
+| `total_products_sold` | Total produk yang terjual. |
+| `total_revenue` | Total pendapatan. |
+| `canceled_orders` | Jumlah pesanan dibatalkan. |
+
+### Period Comparison
+
+Sistem juga menyediakan perbandingan antara periode saat ini dan periode sebelumnya.
+
+Informasi perbandingan mencakup:
+- Periode saat ini.
+- Periode sebelumnya.
+- Data statistik masing-masing periode.
+- Perubahan performa penjualan.
+
+---
+
+## 9. Example API Response
+
+Berikut contoh struktur respons laporan yang pernah digunakan dalam pengujian:
+
 ```json
 {
   "period_type": "monthly",
-  "year": 2026,
-  "month": 12,
-  "records": [
-    {
-      "order_id": "ORDER-001",
-      "order_date": "2026-12-01",
-      "status": "Selesai",
-      "qty": 10,
-      "unit_price": 15000
-    },
-    {
-      "order_id": "ORDER-002",
-      "order_date": "2026-11-28",
-      "status": "Selesai",
-      "qty": 10,
-      "unit_price": 15000
-    },
-    {
-      "order_id": "ORDER-003",
-      "order_date": "2026-12-05",
-      "status": "Dibatalkan",
-      "qty": 3,
-      "unit_price": 10000
+  "period": "2026-12",
+  "summary": {
+    "total_orders": 1,
+    "total_products_sold": 5,
+    "total_revenue": 75000,
+    "canceled_orders": 0
+  },
+  "comparison": {
+    "current_period": "2026-12",
+    "previous_period": "2026-11",
+    "current": {
+      "total_orders": 1,
+      "total_products_sold": 5,
+      "total_revenue": 75000,
+      "canceled_orders": 0
     }
-  ]
+  }
 }
 ```
 
-Untuk laporan tahunan, gunakan `"period_type": "yearly"` dan hilangkan `month`.
+**Catatan:** Contoh di atas merupakan ilustrasi berdasarkan hasil pengujian sebelumnya. Struktur lengkap dan nilai aktual harus mengikuti respons endpoint terbaru dari aplikasi.
 
-## 4. Aturan perhitungan
+---
 
-- Hanya status `Selesai` yang dihitung sebagai pesanan selesai, produk terjual, dan nilai penjualan.
-- Hanya status `Dibatalkan` yang dihitung sebagai pesanan dibatalkan.
-- Status lain tidak masuk ke ringkasan penjualan maupun pembatalan.
-- `is_active` tidak digunakan sebagai penentu status transaksi.
-- Nilai penjualan dihitung dari `qty * unit_price`, bukan jumlah uang DP atau uang yang sudah diterima.
-- Perbandingan bulanan membandingkan bulan yang diminta dengan bulan sebelumnya.
-- Perbandingan tahunan membandingkan tahun yang diminta dengan tahun sebelumnya.
-- Jika periode pembanding tidak memiliki penjualan, persentase pertumbuhan dikembalikan sebagai `null` dan kesimpulan menyatakan data pembanding belum tersedia.
+## 10. Testing
 
-## 5. Integrasi dengan Node.js + Prisma
+Pengujian dilakukan untuk memastikan layanan dapat memproses data laporan dengan benar.
 
-Node.js perlu mengambil data order dan item untuk rentang tanggal yang mencakup periode saat ini dan periode pembanding. Kirim satu record per baris item pesanan. Contoh pemetaan Prisma (sesuaikan nama relasi/field dengan schema.prisma proyek):
+Aspek pengujian yang perlu diperhatikan:
 
-```javascript
-const records = orders.flatMap((order) =>
-  order.orderItems.map((item) => ({
-    order_id: String(order.id),
-    order_date: order.order_date.toISOString().slice(0, 10),
-    status: order.status,
-    qty: item.qty,
-    unit_price: item.unit_price,
-  }))
-);
+- Pemrosesan laporan harian.
+- Pemrosesan laporan bulanan.
+- Pemrosesan laporan tahunan.
+- Perhitungan total pesanan.
+- Perhitungan total produk terjual.
+- Perhitungan total pendapatan.
+- Perhitungan pesanan dibatalkan.
+- Perbandingan periode sekarang dan sebelumnya.
+- Penanganan data kosong atau tidak valid.
 
-const response = await fetch("http://127.0.0.1:8000/api/v1/reports", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    period_type: "monthly",
-    year: 2026,
-    month: 12,
-    records,
-  }),
-});
+Untuk memeriksa endpoint dan melakukan pengujian request, gunakan:
 
-if (!response.ok) {
-  const error = await response.json();
-  throw new Error(error.detail || "Gagal membuat laporan penjualan");
-}
-
-const report = await response.json();
+```text
+http://127.0.0.1:8000/docs
 ```
 
-Catatan penting:
-- Nama relasi `orderItems`, nama kolom tanggal, dan nama kolom harga di atas adalah contoh. Fullstack Developer harus mencocokkannya dengan `schema.prisma`.
-- Query Prisma harus mengambil data dari awal periode pembanding sampai sebelum akhir periode berjalan berikutnya. Contoh laporan Desember 2026 memerlukan data 1 November 2026 sampai sebelum 1 Januari 2027.
-- Pastikan query mengikutsertakan status semua pesanan pada rentang tersebut, bukan hanya `Selesai`, karena API juga menghitung pembatalan.
-- Jangan kirim nama pelanggan, nomor telepon, alamat, catatan pembayaran, hash password, atau data pribadi lainnya.
-- Endpoint ini belum dilindungi autentikasi internal. Untuk deployment, batasi akses jaringan atau tambahkan service-to-service authentication. Endpoint laporan di Node.js juga harus tetap memeriksa JWT dan role Owner sebelum memanggil service ini.
-- Gunakan URL service internal melalui environment variable, bukan hardcode URL produksi.
+---
 
-## 6. Batasan versi awal
+## 11. Important Notes
 
-Versi ini memproses data yang dikirim Node.js dan tidak mengakses MySQL secara langsung. Ini disengaja agar hanya backend Node.js/Prisma yang mengelola koneksi database. Belum termasuk deployment, autentikasi antar-service, logging terstruktur, maupun pengujian otomatis.
+1. AI Sales Reporting berjalan sebagai service terpisah dari backend utama.
+2. Layanan AI menggunakan port `8000` pada konfigurasi development yang digunakan.
+3. Backend utama bertanggung jawab menyediakan data transaksi.
+4. Layanan AI tidak bertanggung jawab membuat atau mengubah transaksi.
+5. Struktur request dan response harus disepakati antara AI Engineer dan Fullstack Developer.
+6. URL localhost hanya berlaku sesuai lingkungan jaringan tempat layanan berjalan.
+7. Jangan memasukkan file `.env` atau informasi rahasia ke repository GitHub.
+
+---
+
+## 12. Development Status
+
+| Component | Status |
+|---|---|
+| FastAPI Service | Developed |
+| Sales Reporting Module | Developed |
+| Reporting Processing | Tested |
+| Daily Reporting | Perlu verifikasi hasil pengujian |
+| Monthly Reporting | Tested |
+| Yearly Reporting | Tested |
+| Period Comparison | Tested |
+| Backend Integration | Developed |
+| Frontend Integration | Developed |
+| End-to-End Testing | Developed |
+
+Status di atas merupakan catatan berdasarkan tahapan pengerjaan yang telah dibahas, bukan hasil pemeriksaan ulang repository saat ini.
+
+---
+
+## 13. Contact & Project Responsibility
+
+**Project:** Nasi Kampus Samarinda  
+**Module:** AI Sales Reporting  
+**Development Role:** AI Engineer  
+**Main Service:** Python FastAPI  
+**Service Port:** 8000
+
+Dokumentasi ini menjadi acuan awal bagi AI Engineer dan Fullstack Developer dalam proses pengembangan dan integrasi AI Sales Reporting.
+
+---
+
+**End of Documentation**
