@@ -345,7 +345,28 @@ Status akhir pengujian dan integrasi ditetapkan berdasarkan bukti pengujian aktu
 
 ---
 
-## 12. Development Status
+## 12. Permasalahan yang Diselesaikan
+
+Dalam operasional UMKM Nasi Kampus Samarinda, pengelolaan dan pemantauan performa penjualan membutuhkan data transaksi yang dapat diolah menjadi informasi laporan secara terstruktur. Data pesanan yang tersimpan di sistem belum secara langsung memberikan gambaran menyeluruh mengenai performa penjualan, seperti jumlah pesanan, total produk terjual, pendapatan, dan jumlah pesanan yang dibatalkan.
+
+Sebelum adanya layanan AI Sales Reporting, Owner perlu melihat dan memahami data transaksi untuk mengetahui kondisi penjualan serta membandingkan performa antarperiode. Proses tersebut berpotensi membutuhkan waktu lebih lama, terutama ketika Owner ingin mengevaluasi perubahan penjualan dari satu bulan ke bulan berikutnya atau membandingkan hasil penjualan tahunan.
+
+Permasalahan yang ingin diselesaikan adalah belum tersedianya proses analisis dan penyajian ringkasan data penjualan secara terstruktur yang dapat membantu Admin memahami performa bisnis dengan lebih mudah.
+
+Untuk mengatasi permasalahan tersebut, dikembangkan **AI Sales Reporting**, yaitu layanan analisis data penjualan berbasis Python dan FastAPI yang menerima data transaksi dari backend utama, kemudian mengolahnya menjadi ringkasan statistik dan perbandingan performa antarperiode.
+
+Dengan adanya layanan ini, Owner Nasi Kampus Samarinda dapat memperoleh informasi penjualan bulanan maupun tahunan, meliputi total pesanan, total produk terjual, total pendapatan, jumlah pesanan dibatalkan, serta perbandingan dengan periode sebelumnya.
+
+**Target Pengguna:** Owner Nasi Kampus Samarinda.
+
+**Tujuan Penyelesaian Masalah:**
+- Mempermudah Owner memahami performa penjualan.
+- Mengurangi kebutuhan pengolahan dan perhitungan data transaksi secara manual.
+- Menyediakan ringkasan statistik penjualan secara terstruktur.
+- Membantu Owner membandingkan performa penjualan antarperiode.
+- Mendukung pengambilan keputusan bisnis berdasarkan informasi transaksi.
+
+## 13. Development Status
 
 | Component | Status |
 |---|---|
@@ -363,7 +384,7 @@ Status di atas merupakan catatan berdasarkan tahapan pengerjaan yang telah dibah
 
 ---
 
-## 13. Contact & Project Responsibility
+## 14. Contact & Project Responsibility
 
 **Project:** Nasi Kampus Samarinda  
 **Module:** AI Sales Reporting  
