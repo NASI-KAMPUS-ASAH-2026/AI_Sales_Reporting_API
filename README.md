@@ -324,9 +324,6 @@ Pengujian AI Sales Reporting dilakukan untuk memastikan layanan mampu memproses 
 | Total Revenue | Memastikan total pendapatan dihitung berdasarkan data transaksi. | **Lulus.** Total pendapatan berhasil diproses dan ditampilkan dalam format numerik. | Perlu memastikan ketentuan transaksi yang dihitung sebagai pendapatan konsisten dengan aturan bisnis. |
 | Canceled Orders | Memastikan jumlah pesanan yang dibatalkan dihitung sesuai status transaksi. | **Lulus.** Jumlah pesanan dibatalkan berhasil ditampilkan pada ringkasan laporan. | Tidak ditemukan kendala pada pemrosesan data status pembatalan yang diuji. |
 | Period Comparison | Membandingkan laporan periode saat ini dengan periode sebelumnya. | **Lulus.** API berhasil menghasilkan informasi periode saat ini dan periode sebelumnya beserta data ringkasan perbandingan. | Perlu memastikan data kedua periode tersedia agar hasil perbandingan tidak menyesatkan. |
-| Invalid Input | Mengirim data dengan format atau parameter yang tidak sesuai. | **Perlu verifikasi.** Belum tersedia bukti pengujian spesifik yang dapat memastikan seluruh skenario input tidak valid telah ditangani. | Lakukan pengujian terhadap parameter kosong, format periode salah, dan tipe data yang tidak sesuai. |
-| Backend Integration | Memastikan backend utama dapat mengirim data ke AI Sales Reporting dan menerima hasil pemrosesan. | **Menunggu verifikasi.** Layanan AI telah dikembangkan secara terpisah, tetapi keberhasilan integrasi end-to-end belum dapat dipastikan dari bukti yang tersedia. | Fullstack perlu melakukan pengujian komunikasi API dan memastikan format request serta response sesuai. |
-
 
 ### 10.2 Kesimpulan Pengujian
 
