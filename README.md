@@ -19,19 +19,7 @@ AI Sales Reporting menggunakan data transaksi penjualan yang disediakan oleh bac
 | Backend API | Data transaksi yang dikirimkan oleh backend utama melalui HTTP API. | Media komunikasi dan pertukaran data antara backend utama dan AI Sales Reporting. |
 | Testing Data | Data transaksi yang digunakan dalam pengujian fungsi laporan. | Memvalidasi hasil perhitungan laporan bulanan, tahunan, dan perbandingan antarperiode. |
 
-### B. Technology and Library References
-
-| Technology / Library | Usage | Official Reference |
-|---|---|---|
-| Python | Bahasa pemrograman utama. | https://www.python.org/ |
-| FastAPI | Framework untuk membangun REST API. | https://fastapi.tiangolo.com/ |
-| Uvicorn | ASGI server untuk menjalankan aplikasi FastAPI. | https://www.uvicorn.org/ |
-| Node.js | Runtime backend utama. | https://nodejs.org/ |
-| Express.js | Framework backend utama. | https://expressjs.com/ |
-| Prisma ORM | Pengelolaan akses database pada backend utama. | https://www.prisma.io/ |
-| MySQL | Database penyimpanan transaksi utama. | https://www.mysql.com/ |
-
-### C. Data Privacy and Usage
+### B. Data Privacy and Usage
 
 - Data transaksi diperoleh melalui backend utama Nasi Kampus Samarinda.
 - AI Sales Reporting tidak mengakses database utama secara langsung.
@@ -67,14 +55,15 @@ Admin Nasi Kampus Samarinda.
 
 ## 2. Technology Stack
 
-| Teknologi | Fungsi |
-|---|---|
-| Python | Bahasa pemrograman |
-| FastAPI | Framework REST API |
-| Uvicorn | ASGI server |
-| Node.js / Express | Backend utama |
-| Prisma ORM | Akses database backend |
-| MySQL | Database utama |
+| Technology / Library | Usage | Official Reference |
+|---|---|---|
+| Python | Bahasa pemrograman utama. | https://www.python.org/ |
+| FastAPI | Framework untuk membangun REST API. | https://fastapi.tiangolo.com/ |
+| Uvicorn | ASGI server untuk menjalankan aplikasi FastAPI. | https://www.uvicorn.org/ |
+| Node.js | Runtime backend utama. | https://nodejs.org/ |
+| Express.js | Framework backend utama. | https://expressjs.com/ |
+| Prisma ORM | Pengelolaan akses database pada backend utama. | https://www.prisma.io/ |
+| MySQL | Database penyimpanan transaksi utama. | https://www.mysql.com/ |
 
 ---
 
