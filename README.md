@@ -7,6 +7,42 @@ Layanan ini bertujuan membantu Admin memahami performa penjualan berdasarkan dat
 
 ---
 
+## Data Sources & References
+
+AI Sales Reporting menggunakan data transaksi penjualan yang disediakan oleh backend utama Nasi Kampus Samarinda sebagai sumber data untuk proses analisis laporan.
+
+### A. Data Sources
+
+| Source | Description | Usage |
+|---|---|---|
+| Internal Transaction Data | Data transaksi penjualan Nasi Kampus Samarinda yang diambil oleh backend utama dari database MySQL. | Sumber data untuk menghitung jumlah pesanan, produk terjual, pendapatan, dan pesanan dibatalkan. |
+| Backend API | Data transaksi yang dikirimkan oleh backend utama melalui HTTP API. | Media komunikasi dan pertukaran data antara backend utama dan AI Sales Reporting. |
+| Testing Data | Data transaksi yang digunakan dalam pengujian fungsi laporan. | Memvalidasi hasil perhitungan laporan bulanan, tahunan, dan perbandingan antarperiode. |
+
+### B. Technology and Library References
+
+| Technology / Library | Usage | Official Reference |
+|---|---|---|
+| Python | Bahasa pemrograman utama. | https://www.python.org/ |
+| FastAPI | Framework untuk membangun REST API. | https://fastapi.tiangolo.com/ |
+| Uvicorn | ASGI server untuk menjalankan aplikasi FastAPI. | https://www.uvicorn.org/ |
+| Node.js | Runtime backend utama. | https://nodejs.org/ |
+| Express.js | Framework backend utama. | https://expressjs.com/ |
+| Prisma ORM | Pengelolaan akses database pada backend utama. | https://www.prisma.io/ |
+| MySQL | Database penyimpanan transaksi utama. | https://www.mysql.com/ |
+
+### C. Data Privacy and Usage
+
+- Data transaksi diperoleh melalui backend utama Nasi Kampus Samarinda.
+- AI Sales Reporting tidak mengakses database utama secara langsung.
+- Data digunakan untuk menghasilkan ringkasan dan analisis laporan penjualan.
+- Data pelanggan atau informasi sensitif tidak boleh digunakan di luar kebutuhan operasional dan pengujian yang telah diizinkan.
+- Data pengujian harus menggunakan data dummy atau data yang telah dianonimkan apabila mengandung informasi pribadi.
+
+**Note:** AI Sales Reporting tidak menggunakan dataset publik eksternal dalam implementasi yang didokumentasikan saat ini. Sumber utama data berasal dari sistem transaksi internal Nasi Kampus Samarinda.
+
+---
+
 ## 1. Project Overview
 
 AI Sales Reporting berjalan sebagai layanan terpisah menggunakan Python dan FastAPI.
