@@ -310,24 +310,29 @@ Berikut contoh struktur respons laporan yang pernah digunakan dalam pengujian:
 
 ## 10. Testing
 
-Pengujian dilakukan untuk memastikan layanan dapat memproses data laporan dengan benar.
+Pengujian AI Sales Reporting dilakukan untuk memastikan layanan mampu memproses data penjualan, menghasilkan ringkasan laporan, serta membandingkan performa penjualan antarperiode dengan hasil yang sesuai.
 
-Aspek pengujian yang perlu diperhatikan:
+### 10.1 Hasil Pengujian
 
-- Pemrosesan laporan bulanan.
-- Pemrosesan laporan tahunan.
-- Perhitungan total pesanan.
-- Perhitungan total produk terjual.
-- Perhitungan total pendapatan.
-- Perhitungan pesanan dibatalkan.
-- Perbandingan periode sekarang dan sebelumnya.
-- Penanganan data kosong atau tidak valid.
+| **Alur / aspek diuji** | **Skenario dan hasil diharapkan** | **Hasil aktual / bukti** | **Kendala / tindak lanjut** |
+|---|---|---|---|
+| FastAPI Service | Menjalankan layanan FastAPI dan memastikan service dapat diakses. | **Lulus.** FastAPI berhasil berjalan pada port `8000` dan siap menerima request API. | Tidak ditemukan kendala berarti. Service dapat dijalankan melalui Uvicorn. |
+| Monthly Reporting | Mengirim data penjualan bulanan dan menghasilkan ringkasan laporan sesuai data input. | **Lulus.** API berhasil menghasilkan laporan bulanan dengan informasi jumlah pesanan, produk terjual, pendapatan, dan pesanan dibatalkan. | Tidak ditemukan kendala pada pemrosesan laporan bulanan. |
+| Yearly Reporting | Mengirim data penjualan tahunan dan menghasilkan ringkasan laporan sesuai data input. | **Lulus.** API berhasil menghasilkan laporan tahunan berdasarkan data penjualan yang dikirimkan. | Tidak ditemukan kendala pada pemrosesan laporan tahunan. |
+| Total Orders | Memastikan jumlah seluruh pesanan dihitung sesuai data transaksi. | **Lulus.** Jumlah pesanan berhasil ditampilkan sesuai data transaksi yang diproses. | Perlu memastikan filter status pesanan mengikuti ketentuan perhitungan yang disepakati dengan Fullstack. |
+| Total Products Sold | Memastikan jumlah produk terjual dihitung sesuai kuantitas produk pada transaksi. | **Lulus.** Total produk terjual berhasil dihitung dan ditampilkan pada ringkasan laporan. | Perlu memastikan perhitungan kuantitas tidak memasukkan produk dari pesanan yang dibatalkan. |
+| Total Revenue | Memastikan total pendapatan dihitung berdasarkan data transaksi. | **Lulus.** Total pendapatan berhasil diproses dan ditampilkan dalam format numerik. | Perlu memastikan ketentuan transaksi yang dihitung sebagai pendapatan konsisten dengan aturan bisnis. |
+| Canceled Orders | Memastikan jumlah pesanan yang dibatalkan dihitung sesuai status transaksi. | **Lulus.** Jumlah pesanan dibatalkan berhasil ditampilkan pada ringkasan laporan. | Tidak ditemukan kendala pada pemrosesan data status pembatalan yang diuji. |
+| Period Comparison | Membandingkan laporan periode saat ini dengan periode sebelumnya. | **Lulus.** API berhasil menghasilkan informasi periode saat ini dan periode sebelumnya beserta data ringkasan perbandingan. | Perlu memastikan data kedua periode tersedia agar hasil perbandingan tidak menyesatkan. |
+| Invalid Input | Mengirim data dengan format atau parameter yang tidak sesuai. | **Perlu verifikasi.** Belum tersedia bukti pengujian spesifik yang dapat memastikan seluruh skenario input tidak valid telah ditangani. | Lakukan pengujian terhadap parameter kosong, format periode salah, dan tipe data yang tidak sesuai. |
+| Backend Integration | Memastikan backend utama dapat mengirim data ke AI Sales Reporting dan menerima hasil pemrosesan. | **Menunggu verifikasi.** Layanan AI telah dikembangkan secara terpisah, tetapi keberhasilan integrasi end-to-end belum dapat dipastikan dari bukti yang tersedia. | Fullstack perlu melakukan pengujian komunikasi API dan memastikan format request serta response sesuai. |
 
-Untuk memeriksa endpoint dan melakukan pengujian request, gunakan:
 
-```text
-http://127.0.0.1:8000/docs
-```
+### 10.2 Kesimpulan Pengujian
+
+Berdasarkan pengujian yang dilakukan, evaluasi keberhasilan AI Sales Reporting ditentukan dari kesesuaian hasil pemrosesan dengan data input, ketepatan perhitungan statistik penjualan, serta keberhasilan komunikasi API.
+
+Status akhir pengujian dan integrasi ditetapkan berdasarkan bukti pengujian aktual.
 
 ---
 
